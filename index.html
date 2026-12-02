@@ -1,205 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>今日情报简报</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DailyNews · 每日情报简报</title>
 <style>
-@font-face{font-family:"HSerif";src:url("template/fonts/SourceHanSerifCN-Heavy.otf") format("opentype");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"WenKai";src:url("template/fonts/LXGWWenKai-Regular.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
-:root{
-  --paper:#f6f4ee; --card:#fbfaf6; --ink:#20362e; --ink-soft:#4a5a52;
-  --blue:#7d93a8; --blue-tint:#dfe6ea; --terra:#b4694e; --terra-tint:#ecd9cf;
-  --green-tint:#dfe5da; --lav:#e4e1ea; --line:#d8d4c8; --muted:#8a8578;
-  --serif:"HSerif","Source Han Serif CN","Noto Serif SC","Songti SC","SimSun",serif;
-  --body:"WenKai","LXGW WenKai","Kaiti SC","STKaiti","KaiTi",serif;
-  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-a:hover{text-decoration-color:var(--terra)}
-.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
-button{font-family:inherit;cursor:pointer}
-
-/* ---------- header ---------- */
-header.masthead{border-bottom:2px solid var(--ink);padding:34px 0 18px}
-.kicker{font-size:12px;letter-spacing:.35em;color:var(--terra);text-transform:uppercase;margin-bottom:10px}
-h1.title{font-family:var(--serif);font-size:38px;font-weight:700;letter-spacing:.04em}
-h1.title .date{color:var(--ink-soft);font-weight:400}
-.cutoff{margin-top:8px;font-size:13px;color:var(--muted)}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.search{flex:1 1 220px;min-width:180px}
-.search input{width:100%;padding:8px 12px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:14px;color:var(--ink)}
-.search input:focus{outline:2px solid var(--blue);outline-offset:-1px}
-select#dateSelect{padding:8px 10px;border:1px solid var(--line);background:var(--card);border-radius:4px;font-size:14px;color:var(--ink)}
-.sortbtn{padding:8px 14px;border:1px solid var(--ink);background:var(--card);border-radius:4px;font-size:13px;color:var(--ink)}
-.sortbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.sortbtn:disabled{opacity:.4;cursor:default}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--ink-soft)}
-.chip:hover{border-color:var(--ink);color:var(--ink)}
-.chip .n{font-family:var(--serif);color:var(--terra);margin-right:6px}
-.searchnote{margin-top:10px;font-size:13px;color:var(--terra);display:none}
-
-/* ---------- signals ---------- */
-section.signals{padding:34px 0 6px}
-.sect-label{font-family:var(--serif);font-size:24px;font-weight:700;margin-bottom:4px}
-.sect-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
-.signal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.signal{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:4px;padding:16px 16px 14px}
-.signal h3{font-family:var(--serif);font-size:16px;margin-bottom:8px}
-.signal p{font-size:13.5px;color:var(--ink-soft);margin-bottom:10px}
-.refs{display:flex;flex-wrap:wrap;gap:6px}
-.refbtn{font-size:12px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink-soft)}
-.refbtn:hover{border-color:var(--terra);color:var(--terra)}
-
-/* ---------- sectors ---------- */
-section.sector{padding:38px 0 4px;scroll-margin-top:16px}
-.sector-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:10px}
-.sector-head .num{font-family:var(--serif);font-size:30px;color:var(--terra)}
-.sector-head h2{font-family:var(--serif);font-size:26px;font-weight:700}
-.sector-head .en{font-size:11px;letter-spacing:.25em;color:var(--muted);text-transform:uppercase}
-.sector-head .count{margin-left:auto;font-size:13px;color:var(--muted)}
-.core{margin:12px 0 16px;padding:10px 14px;background:var(--green-tint);border-left:3px solid var(--ink);font-size:14px;border-radius:0 4px 4px 0}
-.core b{font-family:var(--serif)}
-
-/* lead card (AI) */
-.lead{display:grid;grid-template-columns:1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:14px}
-.lead .ltext h3{font-family:var(--serif);font-size:28px;line-height:1.4;margin-bottom:8px}
-.lead .ltext .fact{font-size:14px;color:var(--ink-soft);margin-bottom:8px}
-.lead .ltext .why{font-size:13.5px;color:var(--terra);margin-bottom:8px}
-.badge-lead{display:inline-block;font-size:11px;letter-spacing:.15em;color:var(--paper);background:var(--terra);padding:2px 8px;border-radius:3px;margin-bottom:8px}
-
-/* news rows */
-.newslist{display:flex;flex-direction:column;gap:10px}
-article.news{background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden;scroll-margin-top:16px}
-article.news.flash{outline:2px solid var(--terra);outline-offset:2px}
-.rowhead{display:grid;grid-template-columns:34px 1fr auto;gap:14px;width:100%;text-align:left;padding:16px 18px;align-items:start;cursor:pointer}
-.rowhead:hover{background:rgba(125,147,168,.07)}
-.rank{font-family:var(--serif);font-size:20px;color:var(--muted);padding-top:2px}
-.rtitleline{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
-.rowmain .rtitle{font-family:var(--serif);font-size:28px;font-weight:700;line-height:1.4}
-.rtag{font-size:11px;padding:1px 8px;border-radius:3px;background:var(--blue-tint);color:#41586b;white-space:nowrap;font-family:var(--sans)}
-.rtag.cross{background:var(--terra-tint);color:#7c4a35}
-.rowmain .rfact{font-size:14px;color:var(--ink-soft);margin-top:6px}
-.rmeta{font-size:12.5px;color:var(--muted);margin-top:8px;font-family:var(--sans)}
-.org{color:var(--ink);font-weight:600}
-.srclink{color:#41586b;font-weight:600;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
-.srclink:hover{color:var(--terra);text-decoration-color:var(--terra)}
-.expandbtn{border:1px solid var(--line);background:var(--paper);border-radius:4px;font-size:12px;padding:4px 10px;color:var(--ink-soft);white-space:nowrap}
-.expandbtn:hover{border-color:var(--ink);color:var(--ink)}
-
-/* sector flavors */
-#sector-semi .rank{color:var(--terra)}
-#sector-semi article.news{border-left:3px solid var(--terra-tint)}
-#sector-fin article.news{border-left:3px solid var(--blue)}
-#sector-fin .rowmain .rfact{font-variant-numeric:tabular-nums}
-#sector-opt article.news{border-left:3px solid var(--ink);background:#fdfcf8}
-#sector-opt .rowmain .rtitle{font-weight:600}
-
-/* detail panel */
-.detail{display:none;border-top:1px dashed var(--line);padding:16px 18px 18px 64px}
-article.news.open .detail{display:block}
-.dblock{margin-bottom:14px}
-.dlabel{display:inline-block;font-size:11.5px;letter-spacing:.12em;padding:2px 9px;border-radius:3px;margin-bottom:6px;font-weight:600}
-.dlabel.fact{background:var(--green-tint);color:var(--ink)}
-.dlabel.opinion{background:var(--lav);color:#4c4460}
-.dlabel.analysis{background:var(--terra-tint);color:#7c4a35}
-.dblock p{font-size:15px;color:var(--ink-soft)}
-.opinion-item{border-left:2px solid var(--lav);padding-left:12px;margin-bottom:10px}
-.opinion-item .who{font-size:13px;font-weight:600;color:var(--ink)}
-.opinion-item .when{font-size:12px;color:var(--muted);margin-left:8px}
-.opinion-item .quote{font-size:15px;color:var(--ink-soft);margin-top:2px}
-.noopinion{font-size:13.5px;color:var(--muted);font-style:italic}
-.dlinks{font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.dlinks a{font-weight:600}
-.dmeta{font-size:12.5px;color:var(--muted);margin-bottom:12px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.tag{font-size:11.5px;padding:2px 10px;border-radius:999px;background:var(--blue-tint);color:#41586b}
-
-/* ---------- trends ---------- */
-section.trends{padding:42px 0 8px}
-.trend-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.trend{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:18px}
-.trend h3{font-family:var(--serif);font-size:17px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.trend .trow{margin-bottom:9px;font-size:13.5px}
-.trend .trow .tl{font-weight:600;font-size:12px;letter-spacing:.08em;display:block;margin-bottom:2px}
-.trend .trow.basis .tl{color:var(--ink)}
-.trend .trow.counter .tl{color:var(--blue)}
-.trend .trow.watch .tl{color:var(--terra)}
-.trend .trow p{color:var(--ink-soft)}
-.trend .refs{margin-top:10px}
-
-/* ---------- footer ---------- */
-footer{margin-top:44px;border-top:2px solid var(--ink);padding:20px 0 46px;font-size:12.5px;color:var(--muted)}
-footer p{margin-bottom:6px}
-.empty{padding:20px;text-align:center;color:var(--muted);font-size:14px;display:none}
-
-/* ---------- responsive ---------- */
-.cutoff,.search input,select#dateSelect,.sortbtn,.chip,.searchnote,.sect-sub,.sector-head .en,.sector-head .count,.expandbtn,.badge-lead,.dlabel,.dmeta,.dlinks,.tag,.trend .trow .tl,footer,.refbtn,.opinion-item .when,.kicker{font-family:var(--sans)}
-@media (max-width:860px){
-  .signal-grid{grid-template-columns:1fr}
-  .trend-grid{grid-template-columns:1fr}
-  .lead{grid-template-columns:1fr}
-  .lead figure img{height:180px}
-}
-@media (max-width:600px){
-  .wrap{padding:0 16px}
-  h1.title{font-size:27px}
-  .rowhead{grid-template-columns:26px 1fr;gap:10px;padding:12px}
-  .expandbtn{grid-column:2;justify-self:start}
-  .rowmain .rtitle{font-size:21px}
-  .lead .ltext h3{font-size:22px}
-  .detail{padding:14px}
-  .sector-head .en{display:none}
-  .sector-head .num{font-size:22px}
-  .sector-head h2{font-size:20px}
-}
+@font-face{font-family:Headline;src:url('template/fonts/SourceHanSerifCN-Heavy.otf')}
+@font-face{font-family:WenKai;src:url('template/fonts/LXGWWenKai-Regular.ttf')}
+:root{--paper:#f7f7f2;--ink:#17241f;--yellow:#ffe500;--blue:#275cf5;--line:#d4d8cf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Microsoft YaHei',sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit}a{color:inherit;text-underline-offset:4px}.shell{max-width:1480px;margin:auto;padding:0 44px}.masthead{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:2px solid var(--ink);gap:20px}.brand{font-size:30px;font-weight:900;letter-spacing:-1px}.brand span{background:var(--yellow);padding:3px 8px;margin-left:5px}.edition{font-size:12px;letter-spacing:2px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;padding:18px 0}.toolbar input{margin-left:auto;min-width:180px;border:0;border-bottom:1px solid var(--ink);padding:10px;background:transparent}.toolbar button,.toolbar select{border:1px solid var(--line);border-radius:24px;padding:9px 15px;background:transparent}.toolbar button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.35;cursor:default}.intro{display:flex;align-items:end;justify-content:space-between;padding:14px 0 20px;gap:24px}.intro h1{font-size:clamp(30px,3vw,44px);letter-spacing:-1px;margin:0}.intro p{font-size:12px;color:#637068;max-width:350px;line-height:1.8;margin:0}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.chip{background:transparent;border:1px solid var(--line);border-radius:30px;padding:8px 16px}.chip.active{background:var(--blue);border-color:var(--blue);color:white}.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.news{min-height:520px;padding:30px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;background:#fffef9}.news:nth-child(4n+1){background:#fffbe0;border-top:8px solid var(--yellow)}.news:nth-child(4n+2){background:#edf2ff;border-top:8px solid var(--blue)}.news:nth-child(4n+3){border-top:8px solid #ff795a}.news:nth-child(4n+4){border-top:8px solid #64cda3}.card-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:1px}.category{font-weight:bold}.number{color:#768079}.news h2{font-family:Headline,serif;font-size:clamp(32px,3.2vw,48px);line-height:1.35;letter-spacing:-1px;margin:26px 0 20px;max-width:98%;overflow-wrap:anywhere}.news:first-child h2 span{background:var(--yellow);box-decoration-break:clone;-webkit-box-decoration-break:clone}.fact{font-family:WenKai,serif;font-size:18px;line-height:1.8;margin:0 0 26px;color:#46534b}.card-bottom{margin-top:auto;border-top:1px solid #cbd1c6;padding-top:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}.source{font-size:11px;color:#687269;line-height:1.8}.read{border:0;border-radius:30px;padding:11px 16px;background:var(--ink);color:white;white-space:nowrap}.read:hover{background:var(--blue)}.detail{display:none;border-top:1px solid var(--line);padding-top:22px;margin-top:22px;font-size:15px;line-height:1.9}.news.open .detail{display:block}.detail strong{display:block;font-size:12px;margin:12px 0 4px;color:var(--blue)}.detail p{margin:0}.empty{padding:70px;text-align:center;grid-column:1/-1}.footer{border-top:2px solid var(--ink);margin-top:40px;padding:22px 0 35px;display:flex;justify-content:space-between;gap:20px;font-size:11px;color:#69746b;line-height:1.8}.status{font-size:12px;color:#647166;min-height:20px;margin:0 0 12px}
+@media(min-width:1200px){.news{min-height:calc(100vh - 310px);max-height:none}}
+@media(max-width:760px){.shell{padding:0 20px}.masthead{align-items:start}.brand{font-size:24px}.edition{font-size:10px}.intro{display:block}.intro p{margin-top:12px}.news-grid{grid-template-columns:1fr}.news{min-height:440px;padding:24px}.news h2{font-size:34px}.toolbar input{margin-left:0;width:100%}.footer{display:block}.fact{font-size:17px}}
+.brand span{background:none;padding:0;margin-left:0}.news,.news:nth-child(n){min-height:0;background:#fffef9;border-top:1px solid var(--line);align-self:start}.news:first-child h2 span{background:none}.card-bottom{margin-top:0;flex-wrap:wrap}.news-grid{align-items:start}.sector{padding:22px 0 30px;scroll-margin-top:20px}.sector-heading{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:13px;margin-bottom:22px}.sector-heading h2{font-size:26px;margin:0}.sector-heading span{font-size:12px;color:#687269}.sector-heading .count{margin-left:auto}.core{font-family:WenKai,serif;font-size:17px;line-height:1.8;color:#546157;margin:0 0 22px}.intro h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:18px}.display-date{font-family:Georgia,'Times New Roman',serif;font-size:clamp(26px,2.8vw,42px);font-style:italic;font-weight:400;letter-spacing:-1.5px;color:#68776c}.source-link{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:white;border-radius:28px;padding:11px 17px;font-size:12px;text-decoration:none;line-height:1.5;max-width:100%;overflow-wrap:anywhere}.read{background:none;color:#687269;padding:8px 0;border-radius:0;font-size:12px}.read:hover{background:none;color:var(--ink);text-decoration:underline}.source{font-size:11px}.news h2{margin-top:20px}.fact{margin-bottom:22px}@media(max-width:760px){.news{min-height:0}.intro h1{gap:8px}.display-date{font-size:28px}.sector-heading h2{font-size:23px}}
+/* 暖纸与印刷色：圆角界定模块，细线组织模块内部。 */
+:root{--paper:#eee7d9;--ink:#29251f;--line:#c4b9a6;--brick:#a34734;--blue:#a34734}
+body{background-color:var(--paper);background-image:radial-gradient(rgba(83,57,30,.045) .6px,transparent .8px),radial-gradient(rgba(255,255,255,.32) .6px,transparent .8px);background-size:5px 7px,7px 5px;background-position:0 0,2px 3px}
+.masthead{border-bottom-color:var(--ink)}.edition{color:var(--brick)}
+.news,.news:nth-child(n){background:rgba(255,251,241,.62);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 0 rgba(83,57,30,.035)}
+.news h2{color:var(--ink)}.fact{color:#51493d}.card-bottom,.detail{border-color:var(--line)}
+.number,.sector-heading>span:first-child,.display-date{color:var(--brick)}
+.sector-heading{border-bottom:1px solid var(--ink)}.sector-heading>span:first-child{font-family:Georgia,serif;font-size:23px;font-style:italic}.sector-heading .count{color:#796e5e}
+.core,.status,.intro p,.source,.footer{color:#796e5e}
+.source-link{background:transparent;color:var(--brick);border:1px solid #b98675}.source-link:hover{background:var(--brick);color:#fff9ee;border-color:var(--brick)}
+.toolbar button,.toolbar select{border-color:var(--line);background:rgba(255,251,241,.35)}.toolbar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff9ee}.toolbar input{border-color:var(--line)}
+.detail strong{color:var(--brick)}.footer{border-top-color:var(--ink)}
+::selection{background:#dbb6a6;color:var(--ink)}
+.editorial-body{font-family:WenKai,serif;font-size:18px;line-height:1.8;color:#51493d;margin-bottom:22px}.editorial-body>div+div{margin-top:16px}.editorial-body strong{display:block;font-family:'Microsoft YaHei',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;color:var(--brick);margin-bottom:5px}.editorial-body p{margin:0}.refs{display:flex;flex-direction:column;align-items:flex-start;gap:9px;border-top:1px solid var(--line);padding-top:17px}.ref-link{font-family:'Microsoft YaHei',sans-serif;font-size:12px;line-height:1.6;text-align:left;background:transparent;color:var(--brick);border:1px solid #b98675;border-radius:24px;padding:9px 14px;max-width:100%;overflow-wrap:anywhere}.ref-link:hover{background:var(--brick);color:#fff9ee}.ref-link:focus-visible,.source-link:focus-visible{outline:2px solid var(--brick);outline-offset:3px}@media(max-width:760px){.editorial-body{font-size:17px}}
 </style>
 </head>
-<body>
-<div class="wrap">
-
-<header class="masthead">
-  <div class="kicker">Daily Intelligence Briefing</div>
-  <h1 class="title">今日情报简报｜<span class="date" id="dateLabel"></span></h1>
-  <div class="cutoff" id="cutoffLine"></div>
-  <div class="toolbar">
-    <div class="search"><input id="searchInput" type="search" placeholder="搜索新闻标题 / 事实 / 来源…" aria-label="搜索新闻"></div>
-    <button class="sortbtn" id="olderDate" aria-label="上一期">← 上一期</button>
-    <select id="dateSelect" aria-label="选择日期"></select>
-    <button class="sortbtn" id="newerDate" aria-label="下一期">下一期 →</button>
-    <button class="sortbtn" id="sortImportance" aria-pressed="true">按重要度</button>
-    <button class="sortbtn" id="sortTime" aria-pressed="false">按时间</button>
-  </div>
-  <nav class="chips" id="sectorChips" aria-label="板块跳转"></nav>
-  <div class="searchnote" id="searchNote"></div>
-</header>
-
-<section class="signals">
-  <div class="sect-label">今日值得记住的三件事</div>
-  <div class="sect-sub">编者综合判断（分析），点击标签跳转到支撑新闻。</div>
-  <div class="signal-grid" id="signalGrid"></div>
-</section>
-
-<main id="sectors"></main>
-
-<section class="trends" id="trends">
-  <div class="sect-label">趋势 · 风险 · 机会博弈</div>
-  <div class="sect-sub">每条给出依据、反向情景与下一步观察信号；均为编者分析，不构成投资建议。</div>
-  <div class="trend-grid" id="trendGrid"></div>
-</section>
-
-<footer>
-  <p id="disclaimer"></p>
-  <p>事实 / 具名观点 / 分析判断在每条新闻展开区中分栏标注。本页不含图片；fonts/ 为本地 bundled 开源字体，双击 index.html 即可离线阅读。</p>
-</footer>
-
-</div>
-<script src="dates.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<body><div class="shell">
+<header class="masthead"><div class="brand">Daily<span>News.</span></div><div class="edition">每日情报简报<br><span id="editionDate"></span></div></header>
+<nav class="toolbar" aria-label="日报工具栏"><button id="older">← 上一期</button><select id="date" aria-label="选择日期"></select><button id="newer">下一期 →</button><button id="importance" aria-pressed="true">按重要度</button><button id="time" aria-pressed="false">按时间</button><input id="search" type="search" placeholder="搜索你关心的变化" aria-label="搜索新闻"></nav>
+<section class="intro"><h1>今天，什么值得关注？ <span class="display-date" id="displayDate"></span></h1><p>AI · 半导体 · 世界金融 · 超快光学<br>事实、观点与分析，为每一个判断提供出处。</p></section>
+<p class="status" id="status" role="status"></p><main id="news"></main>
+<footer class="footer"><div>DAILY INTELLIGENCE BRIEFING<br>以事实为起点，保持独立判断。</div><div id="disclaimer"></div></footer>
+</div><script src="dates.js"></script><script src="data.js"></script>
+<script src="app.js"></script></body></html>
