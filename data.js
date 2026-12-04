@@ -1,116 +1,207 @@
 window.BRIEFING = {
-  date: "2026-12-04",
-  dateLabel: "2026.12.04",
-  cutoff: "08:53",
-  tzLabel: "北京时间（UTC+8）",
-  dates: ["2026-12-04", "2026-12-03", "2026-12-02", "2026-12-01"],
-
-  sectors: [
-    { id: "ai", num: "01", en: "AI DEVELOPMENT", name: "AI 发展", core: "模型能力的进展开始影响密码迁移的优先级，开放网页代理也提供了可复测的基线。" },
-    { id: "semi", num: "02", en: "SEMICONDUCTORS", name: "半导体", core: "先进芯片出口审查进一步落到分销记录、终端客户与实际用途。" },
-    { id: "fin", num: "03", en: "GLOBAL MARKETS", name: "世界金融市场", core: "美股三大指数涨跌互现，初请走低提供了裁员端信号，招聘端仍待今晚的就业报告验证。" },
-    { id: "opt", num: "04", en: "ULTRAFAST OPTICS", name: "超快光学", core: "石英实验表明少周期驱动可将离散谐波推向宽带极紫外输出，后续价值取决于通量和稳定性。" }
+  "date": "2026-12-05",
+  "dateLabel": "2026.12.05",
+  "cutoff": "04:59",
+  "tzLabel": "北京时间（UTC+8）",
+  "dates": [
+    "2026-12-05",
+    "2026-12-04",
+    "2026-12-03",
+    "2026-12-02",
+    "2026-12-01"
   ],
-
-  signals: [
-    { title: "密码迁移优先级上升", text: "分析：八家公司联合支持加快迁移。实际进度可从关键系统是否能盘点密码依赖、以及关键供应商何时可切换判断。", refs: ["ai1"] },
-    { title: "芯片审查转向渠道记录", text: "分析：参议院要求保存许可、客户和终端用途记录，后续若出现统一的核验要求，中间渠道可能首先承担额外成本。", refs: ["s1"] },
-    { title: "用就业报告复核低裁员信号", text: "分析：初请与非农就业衡量不同环节。今晚优先对照就业增长、失业率与前值修订，避免由单周初请推断整体招聘。", refs: ["f1", "f2"] }
-  ],
-
-  news: [
+  "sectors": [
     {
-      id: "ai1", sector: "ai", rank: 1, lead: true, org: "TIME",
-      title: "八家科技公司支持加快后量子密码迁移",
-      fact: "OpenAI、Anthropic、Google 等八家公司联署支持加快采用 NIST 的后量子密码标准。美国国家网络总监办公室、NSA 与 CISA 的联合声明称，其当前评估未发现近期进展构成立即且广泛的威胁。",
-      why: "密钥、证书与系统之间往往存在长期依赖，迁移需要协调供应商、基础设施和旧系统。",
-      reported: "2026-12-04 02:15", reportedISO: "2026-12-04T02:15+08:00",
-      event: "企业与政府声明页面均标注美国 12 月 2 日，未标钟点。",
-      source: { name: "TIME 报道", url: "https://time.com/article/2026/12/03/encryption-ai-cybersecurity-concerns/" },
-      moreSources: [
-        { name: "八家公司联合声明（OpenAI）", url: "https://openai.com/index/joint-statement-post-quantum-cryptography/" },
-        { name: "美国政府机构联合声明（NSA）", url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" }
-      ],
-      image: null, opinions: [],
-      analysis: "从密码依赖清单和长期敏感数据着手，能比宽泛的迁移承诺更早显示进展。观察正式迁移时限、兼容性测试和供应商支持范围。",
-      tags: []
+      "id": "ai",
+      "num": "01",
+      "en": "AI DEVELOPMENT",
+      "name": "AI 发展",
+      "core": "分析：共同治理原则进入公开阶段，实际影响需要由测试与责任机制检验。"
     },
     {
-      id: "ai2", sector: "ai", rank: 2, org: "Ai2",
-      title: "Ai2 开放 MolmoWeb 2 权重与训练数据",
-      fact: "据 Ai2 公告，MolmoWeb 2 提供 4B、9B 和 27B 三个规模的视觉网页代理及训练数据。Ai2 在自报评测中给出 27B 模型在 Online-Mind2Web 上 75.3% 的任务成功率。",
-      why: "公开权重和训练数据便于比较代理失败模式，也便于在相同网站与评测条件下复测。",
-      reported: "2026-12-02（Ai2 公告标注发布日，未标时区和时刻）", reportedISO: "2026-12-02",
-      event: null,
-      source: { name: "Ai2 技术公告", url: "https://allenai.org/blog/molmoweb2" },
-      moreSources: [{ name: "Ai2 27B 模型卡", url: "https://huggingface.co/allenai/molmoweb2_27B" }],
-      image: null, opinions: [],
-      analysis: "基准成绩可能随网站版本和评审模型变化。独立复测宜关注成功率、失败类型和重复运行的一致性。",
-      tags: []
+      "id": "semi",
+      "num": "02",
+      "en": "SEMICONDUCTORS",
+      "name": "半导体",
+      "core": "分析：美国本土芯片扩张继续推进，施工进度与可交付产能之间仍需逐项验证。"
     },
     {
-      id: "s1", sector: "semi", rank: 1, org: "美国参议院银行委员会",
-      title: "参议院要求英伟达保全出口审查记录",
-      fact: "黄仁勋出席美国参议院银行委员会的出口管制听证会。委员会主席同日发函要求英伟达立即保全与相关交易方有关的材料，范围包括出口许可、客户尽调和终端用途核查记录。",
-      why: "审查覆盖多层分销渠道中的交付与使用环节，可能影响云合作伙伴和其他中间商的合规安排。",
-      reported: "2026-12-03（美东 12 月 3 日，保全函落款日，日期级）", reportedISO: "2026-12-03",
-      event: "听证会开始：2026-12-03 23:00 北京时间（美国东部标准时间 10:00）。",
-      source: { name: "参议院银行委员会记录保全函", url: "https://www.scott.senate.gov/wp-content/uploads/12.3.2026-Document-Preservation-Letter-NVIDIA.pdf" },
-      moreSources: [{ name: "参议院银行委员会听证会", url: "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls?ftag=YHF4eb9d17" }],
-      image: null,
-      opinions: [{ who: "黄仁勋（英伟达首席执行官）", when: "2026-12-03（听证会书面证词日期）", quote: "无论最终政策如何，美国政府制定政策，英伟达的责任是全面遵守。", url: "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf#page=1" }],
-      analysis: "保全要求是后续核查的起点。观察委员会是否公开新证据，或监管部门是否将个案审查转为更明确的终端用途要求。",
-      tags: ["AI × 半导体"]
+      "id": "fin",
+      "num": "03",
+      "en": "GLOBAL MARKETS",
+      "name": "世界金融市场",
+      "core": "分析：非农与失业率方向分化，政策判断需要结合劳动参与和前值修订。"
     },
     {
-      id: "f1", sector: "fin", rank: 1, org: "Axios",
-      title: "美国周度初请降至 18.1 万",
-      fact: "Axios 援引美国劳工部数据称，截至 11 月 28 日当周，首次申领失业金人数降至 18.1 万，为 1969 年 5 月以来最低。美国劳工统计局定于北京时间 12 月 4 日 21:30 发布 11 月就业报告。",
-      why: "初请反映失业保险申领变化，非农就业、失业率及平均时薪提供不同维度的信号。",
-      reported: "2026-12-04 01:15", reportedISO: "2026-12-04T01:15+08:00",
-      event: "劳工部数据统计周截至 2026-11-28（美国统计周期）。",
-      source: { name: "Axios 初请报道", url: "https://www.axios.com/2026/12/03/jobless-claims-unemployment-benefits-ism" },
-      moreSources: [
-        { name: "美联社交叉报道", url: "https://apnews.com/article/e4f86442b550736793527887f84f4cbb" },
-        { name: "美国劳工统计局发布日历", url: "https://www.bls.gov/schedule/2026/12_sched_list.htm" }
-      ],
-      image: null, opinions: [],
-      analysis: "假日附近的周度数据易受季节调整影响。将四周均值与非农就业前值修订合看，比只用单周低点更有信息量。",
-      tags: []
-    },
-    {
-      id: "f2", sector: "fin", rank: 2, org: "美联社",
-      title: "美股收盘分化，比特币触及两年低位",
-      fact: "美联社报道，美国 12 月 3 日交易日标普 500 涨 0.1%、纳指涨 0.3%、道指跌 0.2%。比特币回落至约两年前的水平，英伟达股价在国会听证背景下盘中反复。",
-      why: "股指分化和加密资产走弱提示各市场对同一组风险消息的反应程度不同。",
-      reported: "2026-12-03（美联社以美国当地交易日标注，发布时间未列钟点）", reportedISO: "2026-12-03",
-      event: "美国 12 月 3 日常规交易结束对应北京时间 12 月 4 日 05:00。",
-      source: { name: "美联社指数收盘数据", url: "https://apnews.com/article/wall-street-stocks-dow-nasdaq-0db2db40f8cd6c091c4a099bd5dea407" },
-      moreSources: [{ name: "美联社市场综述", url: "https://apnews.com/article/17c2269d42045d58402e51f85057f3de" }],
-      image: null, opinions: [],
-      analysis: "单日走势无法量化不同事件的作用。观察就业报告后短端利率、股市涨跌家数与比特币是否同步。",
-      tags: []
-    },
-    {
-      id: "o1", sector: "opt", rank: 1, org: "Optics Letters",
-      title: "少周期脉冲驱动石英产生宽带极紫外",
-      fact: "据 Optics Letters 预发表摘要，研究团队用熔融石英薄片把 50 fs 脉冲压缩至 6.5 fs，再驱动晶体石英获得中心约 15 eV、带宽约 8 eV 的极紫外连续谱。原始 50 fs 驱动在对照中产生离散谐波。",
-      why: "同一材料上的对照将连续谱形成与驱动脉宽联系起来，为紧凑的固态极紫外源提供实验依据。",
-      reported: "2026-12-02（Optica 预发表页标注发布日，未标时区和时刻）", reportedISO: "2026-12-02",
-      event: null,
-      source: { name: "Optics Letters 预发表题录与摘要", url: "https://opg.optica.org/ol/upcoming.cfm/upcoming_pdf.cfm?id=618660" },
-      moreSources: [], image: null, opinions: [],
-      analysis: "摘要验证的是生成宽带光谱。进一步判断它能否服务泵浦探测实验，要看可用光子通量、稳定性及极紫外脉冲时域表征。",
-      tags: []
+      "id": "opt",
+      "num": "04",
+      "en": "ULTRAFAST OPTICS",
+      "name": "超快光学",
+      "core": "分析：百瓦级紫外皮秒源的效率与八小时稳定性，为评估实际加工应用提供条件。"
     }
   ],
-
-  trends: [
-    { title: "后量子密码从标准走向关键系统", basis: "八家企业支持加快迁移，政府机构公开了当前风险评估。", counter: "旧设备与供应商支持不足可能使部署先集中在少数关键系统。", watch: "观察正式迁移时限、互操作测试和证书服务升级。", refs: ["ai1"] },
-    { title: "先进芯片渠道合规审查", basis: "参议院记录保全范围涉及许可、客户和终端用途。", counter: "若后续审查局限于个别渠道，行业通行规则的变化可能有限。", watch: "跟踪新证据、书面回应和终端核验条款。", refs: ["s1"] },
-    { title: "就业数据考验市场定价", basis: "单周初请低位与美股指数分化同时出现。", counter: "若就业增长或薪资明显降温，低初请未必对应更强的总体劳动力需求。", watch: "观察非农、失业率、平均时薪与短端利率的联动。", refs: ["f1", "f2"] },
-    { title: "固态极紫外光源的实验适用性", basis: "少周期驱动的石英高次谐波展示了宽带连续谱。", counter: "若通量或稳定性不足，宽谱结果的应用范围可能局限在概念验证。", watch: "关注独立复现、输出通量和时域测量。", refs: ["o1"] }
+  "signals": [
+    {
+      "title": "就业读数出现分化",
+      "text": "分析：非农减少与前值下修偏弱，失业率下降需结合劳动供给解释。",
+      "refs": [
+        "f1"
+      ]
+    },
+    {
+      "title": "AI 治理开始接受落地检验",
+      "text": "分析：共同原则公开后，应跟踪各机构的测试和责任安排。",
+      "refs": [
+        "ai1"
+      ]
+    },
+    {
+      "title": "产能扩张仍需看交付",
+      "text": "分析：晶圆厂施工和激光源实验分别展示投入与技术进展，实际可用性依赖量产或应用验证。",
+      "refs": [
+        "s1",
+        "o1"
+      ]
+    }
   ],
-
-  disclaimer: "分析为编者判断，仅供信息参考，不构成投资建议。"
+  "news": [
+    {
+      "id": "ai1",
+      "sector": "ai",
+      "rank": 1,
+      "lead": true,
+      "org": "Ditchley Foundation",
+      "title": "Dumfries House 原则强调人类对 AI 的问责",
+      "fact": "据 Ditchley Foundation 公告，Dumfries House 人工智能原则于 12 月 4 日发布，强调人类问责、前沿研发审慎和公平分配收益与负担。Google DeepMind、OpenAI、Anthropic 等机构代表参与了相关活动。",
+      "why": "共同原则能否落实，取决于开发与部署环节的责任安排。",
+      "reported": "2026-12-04（英国公告发布日，未标钟点）",
+      "reportedISO": "2026-12-04",
+      "event": null,
+      "source": {
+        "name": "Ditchley Foundation",
+        "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai"
+      },
+      "moreSources": [],
+      "image": null,
+      "opinions": [
+        {
+          "who": "John Lazar（英国皇家工程院院长）",
+          "when": "2026-12-04（公告日期）",
+          "quote": "需要把这些原则转化为负责任的实践，并明确系统整个生命周期中各阶段的责任。",
+          "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai"
+        }
+      ],
+      "analysis": "分析：观察签署方是否公布系统测试、持续监测和事故干预的具体机制。",
+      "tags": []
+    },
+    {
+      "id": "s1",
+      "sector": "semi",
+      "rank": 1,
+      "org": "美联社",
+      "title": "台积电亚利桑那扩张进入第五阶段施工",
+      "fact": "据美联社报道，台积电亚利桑那园区开始第五阶段建设，特朗普计划出席当地活动并强调人工智能相关就业。报道列举 Nvidia、Apple、AMD 等为其美国设施的客户。",
+      "why": "制造业投资要经过施工、设备和客户认证，才能转化为可用产能。",
+      "reported": "2026-12-04 13:01（原报道 05:01 UTC，页面持续更新）",
+      "reportedISO": "2026-12-04T13:01+08:00",
+      "event": null,
+      "source": {
+        "name": "美联社",
+        "url": "https://apnews.com/article/trump-tsmc-arizona-jensen-huang-nvidia-66ca03be56e2b6c5606e1bb82b4d3b06"
+      },
+      "moreSources": [],
+      "image": null,
+      "opinions": [],
+      "analysis": "分析：关注新阶段的量产时间与客户验证，建设启动尚不足以量化短期供给增量。",
+      "tags": [
+        "AI × 半导体"
+      ]
+    },
+    {
+      "id": "f1",
+      "sector": "fin",
+      "rank": 1,
+      "org": "美国劳工统计局",
+      "title": "美国 11 月非农减 6000，前值合计下修",
+      "fact": "美国劳工统计局发布，11 月非农就业减少 6000 人，失业率从 4.1% 降至 4.0%；9 月与 10 月就业合计下修 7.8 万人。平均时薪环比增长 0.2%、同比增长 3.0%。",
+      "why": "就业、劳动力供给和工资提供不同信息，共同影响政策预期。",
+      "reported": "2026-12-04 21:30（原发布 08:30 EST）",
+      "reportedISO": "2026-12-04T21:30+08:00",
+      "event": null,
+      "source": {
+        "name": "美国劳工统计局",
+        "url": "https://www.bls.gov/news.release/empsit.nr0.htm"
+      },
+      "moreSources": [
+        {
+          "name": "Reuters（经 MarketScreener）",
+          "url": "https://uk.marketscreener.com/news/us-economy-unexpectedly-shed-jobs-in-november-unemployment-rate-falls-to-4-0-ce7851d2dd88f225"
+        }
+      ],
+      "image": null,
+      "opinions": [],
+      "analysis": "分析：弱非农与失业率下降并存，观察劳动参与率、后续修订及利率反应，单月结果不足以判断趋势反转。",
+      "tags": []
+    },
+    {
+      "id": "o1",
+      "sector": "opt",
+      "rank": 1,
+      "org": "Optics Letters",
+      "title": "355 纳米皮秒激光输出达到 115.1 瓦",
+      "fact": "据 Optics Letters 预发表摘要，研究团队经 LBO 晶体级联倍频与和频，实现 355 nm、115.1 W 紫外输出，基频到紫外效率为 62.7%，脉宽为 11.8 ps。报告的八小时功率均方根波动为 1.35%。",
+      "why": "短脉冲紫外源的应用取决于效率、光束质量及长时运行的共同表现。",
+      "reported": "2026-12-04（Optica 预发表日，未标时区与钟点）",
+      "reportedISO": "2026-12-04",
+      "event": null,
+      "source": {
+        "name": "Optics Letters",
+        "url": "https://opg.optica.org/ol/upcoming.cfm"
+      },
+      "moreSources": [],
+      "image": null,
+      "opinions": [],
+      "analysis": "分析：摘要显示百瓦级运行条件，进一步评估加工价值需要材料实验、热负载及独立重复测量。",
+      "tags": []
+    }
+  ],
+  "trends": [
+    {
+      "title": "就业与政策预期的分歧",
+      "basis": "非农下降，失业率下行，前值合计下修。",
+      "counter": "后续修订或就业反弹可能削弱单月信号。",
+      "watch": "观察劳动参与率、就业修订和短端利率。",
+      "refs": [
+        "f1"
+      ]
+    },
+    {
+      "title": "AI 原则走向机构实践",
+      "basis": "新原则提出人类问责与前沿审慎。",
+      "counter": "缺少公开实施计划时，承诺的影响可能有限。",
+      "watch": "观察公开测试、持续监测和干预职责。",
+      "refs": [
+        "ai1"
+      ]
+    },
+    {
+      "title": "制造投资向实际供给转化",
+      "basis": "台积电推进亚利桑那园区新阶段。",
+      "counter": "设备或认证进度变化可能延长建设到交付的周期。",
+      "watch": "关注量产里程碑与客户认证。",
+      "refs": [
+        "s1"
+      ]
+    },
+    {
+      "title": "高功率紫外短脉冲的应用验证",
+      "basis": "研究摘要报告百瓦级输出与八小时稳定性。",
+      "counter": "实际加工环境可能增加热漂移和维护负担。",
+      "watch": "跟踪材料实验、可靠性和独立复现。",
+      "refs": [
+        "o1"
+      ]
+    }
+  ],
+  "disclaimer": "分析为编者判断，仅供信息参考，不构成投资建议。"
 };
