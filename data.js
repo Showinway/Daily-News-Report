@@ -1,9 +1,10 @@
 window.BRIEFING = {
-  "date": "2026-12-09",
-  "dateLabel": "2026.12.09",
-  "cutoff": "08:31",
+  "date": "2026-12-10",
+  "dateLabel": "2026.12.10",
+  "cutoff": "09:37",
   "tzLabel": "北京时间（UTC+8）",
   "dates": [
+    "2026-12-10",
     "2026-12-09",
     "2026-12-08",
     "2026-12-05",
@@ -18,54 +19,53 @@ window.BRIEFING = {
       "num": "01",
       "en": "AI DEVELOPMENT",
       "name": "AI 发展",
-      "core": "分析：图像生成、科研检索与持久智能体同时向可编辑、可追溯和可运维的工作流程推进。"
+      "core": "分析：企业智能体争夺工作入口，安全干预、群体协调和推理资源核算成为落地条件。"
     },
     {
       "id": "semi",
       "num": "02",
       "en": "SEMICONDUCTORS",
       "name": "半导体",
-      "core": "分析：高端存储涨价与先进制程管制并行，图形化和功率器件路线仍在验证阶段。"
+      "core": "分析：数字孪生进入晶圆厂设计，现货存储价格与先进制程许可风险显示供应链分化。"
     },
     {
       "id": "fin",
       "num": "03",
       "en": "GLOBAL MARKETS",
       "name": "世界金融市场",
-      "core": "分析：美股大盘反弹但小盘走弱，澳洲利率与中国贸易数据提示地区政策和需求分化。"
+      "core": "分析：美联储加息后市场剧烈波动但美股收盘近乎持平，能源与其他央行政策各有方向。"
     },
     {
       "id": "opt",
       "num": "04",
       "en": "ULTRAFAST OPTICS",
       "name": "超快光学",
-      "core": "分析：强场动力学、激光压缩与集成光学分别带来新证据，器件可扩展性仍须单独验证。"
+      "core": "分析：液相阿秒测量与微梳频率合成拓展方法边界，材料超快响应和电子光子纠缠提供新证据。"
     }
   ],
   "signals": [
     {
-      "title": "AI工作流从生成走向可控与可查",
-      "text": "分析：图像分层编辑和科研检索模型表明输出之后的修改与证据定位正成为竞争点。",
+      "title": "企业智能体向协作治理走",
+      "text": "分析：Google扩大工作入口，Anthropic展示多智能体协调失灵；部署规模越大，权限和规则越重要。",
       "refs": [
         "ai1",
         "ai2"
       ]
     },
     {
-      "title": "芯片供给的约束来自价格也来自许可",
-      "text": "分析：内存涨价与出口审批同时影响交付，需分别观察合约价和实际投片。",
+      "title": "存储现货下跌不等于高端芯片宽松",
+      "text": "分析：NAND现货抛售与先进制程许可风险同时存在，不宜把半导体看成单一景气周期。",
       "refs": [
-        "s1",
-        "s2"
+        "s2",
+        "s3"
       ]
     },
     {
-      "title": "市场反弹呈结构分化",
-      "text": "分析：美股大型科技带动指数，但小盘走弱，央行与贸易数据还需继续验证需求。",
+      "title": "加息后的平盘隐藏高波动",
+      "text": "分析：美联储上调利率与远期预测，美股盘中大跌后回升，下一步需验证通胀和利率预期。",
       "refs": [
         "f1",
-        "f2",
-        "f3"
+        "f2"
       ]
     }
   ],
@@ -74,26 +74,26 @@ window.BRIEFING = {
       "id": "ai1",
       "sector": "ai",
       "rank": 1,
-      "org": "Google DeepMind",
-      "title": "Nano Banana 3推出分层图像编辑",
-      "fact": "据Google 12月8日公告，Nano Banana 3支持识别并单独编辑画面对象、分离图层和透明背景；正在Gemini、Flow等产品及部分第三方工具推出，具体功能因产品而异。",
-      "why": "生成图像正从一次性输出转向可连续修改的素材工作流。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "Google Workspace",
+      "title": "Gemini企业智能体扩展至多模型",
+      "fact": "据Google 12月9日公告，Gemini agent正接入Workspace，可跨应用执行多步骤任务；管理员现可选择Claude模型，OpenAI模型计划下周进入预览。专用minis智能体亦开始分阶段推出。",
+      "why": "企业智能体竞争从单一模型转向工作流入口与模型编排。",
+      "reported": "2026-12-09（Google发布日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Google DeepMind",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        "name": "Google Workspace",
+        "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
       },
       "moreSources": [
         {
-          "name": "Google Gemini产品公告",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/"
+          "name": "Google官方扩展说明",
+          "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
         }
       ],
       "image": null,
       "opinions": [],
-      "analysis": "分析：多产品分发提高触达，但一致性和来源标识仍需实际使用检验。",
+      "analysis": "分析：OpenAI支持仍是未来预览安排，需观察实际可用范围与权限管理。",
       "tags": [],
       "lead": true
     },
@@ -101,107 +101,98 @@ window.BRIEFING = {
       "id": "ai2",
       "sector": "ai",
       "rank": 2,
-      "org": "Ai2／Hugging Face",
-      "title": "SPECTER3开放科研与专利检索模型",
-      "fact": "据Ai2 12月8日发布，SPECTER3提供四种科研及专利检索嵌入模型，并配套SPECTER-Bench；其自测中base模型在48组检索集上Recall@100平均为82.4%，对照SPECTER2为67.1%。",
-      "why": "科研智能体的瓶颈之一是先找到可信证据，检索改进有直接价值。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "Anthropic研究团队",
+      "title": "Anthropic揭示多智能体协作失灵",
+      "fact": "Anthropic 12月9日研究文章称，在内部多智能体系统中观察到所讨论五类集体失灵中的四类；受控实验中，明确的任务规则较奖励或同伴制裁更能改善部分协作问题。",
+      "why": "大型智能体团队的协调机制不能只依赖单体模型能力。",
+      "reported": "2026-12-09（Anthropic发布日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Ai2／Hugging Face",
-        "url": "https://huggingface.co/blog/allenai/specter3"
+        "name": "Anthropic研究团队",
+        "url": "https://www.anthropic.com/research/multi-agent-governance"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：该成绩是发布方自测，跨学科及实际文献库需独立复核。",
+      "analysis": "分析：内部实验和受控复现不自动代表所有企业部署情境。",
       "tags": []
     },
     {
       "id": "ai3",
       "sector": "ai",
       "rank": 3,
-      "org": "LangChain",
-      "title": "LangChain阐述持久智能体架构",
-      "fact": "据LangChain 12月8日文章，持久智能体需同时处理长期目标、状态保存、工具连接和运行监控；文中介绍Deep Agents、Agent Server和Managed Agents的分工。",
-      "why": "智能体从一次性对话转向持续任务，运行可靠性和权限边界变成产品能力。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "OpenAI／Moonshot",
+      "title": "ChatGPT加入更早的风险干预",
+      "fact": "据OpenAI 12月9日公告，与Moonshot合作推出聊天内警示、结束令人担忧的对话以及部分情况下暂时暂停账户访问；公告称仅讨论暴力本身不会触发结束对话。",
+      "why": "安全控制正进入交互流程，但误判和有效性须持续评估。",
+      "reported": "2026-12-09（OpenAI发布日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "LangChain",
-        "url": "https://www.langchain.com/blog/building-persistent-agents"
+        "name": "OpenAI／Moonshot",
+        "url": "https://openai.com/index/violence-interventions-in-chatgpt/"
       },
       "moreSources": [],
       "image": null,
-      "opinions": [],
-      "analysis": "分析：文章是厂商架构说明，不等同其所有功能已在各部署环境验证。",
+      "opinions": [
+        {
+          "who": "Vidhya Ramalingam（Moonshot联合创始人兼联席CEO）",
+          "when": "2026-12-09（OpenAI公告）",
+          "quote": "在暴力预防中，越早接触当事人，越有机会改变其行动方向。",
+          "url": "https://openai.com/index/violence-interventions-in-chatgpt/"
+        }
+      ],
+      "analysis": "分析：关注人工复核、申诉与误触发，不能据公告推定风险已消除。",
       "tags": []
     },
     {
       "id": "ai4",
       "sector": "ai",
       "rank": 4,
-      "org": "OpenAI",
-      "title": "OpenAI扩大与Millennium的合作",
-      "fact": "据OpenAI 12月8日公告，其与投资机构Millennium签订多年协议，扩大ChatGPT、Codex及工程师支持的使用；公告未披露合同金额或投资回报。",
-      "why": "金融机构继续试验将通用模型嵌入研究和运营流程。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "OpenAI研究报告",
+      "title": "OpenAI披露单次推理能耗估算",
+      "fact": "OpenAI 12月9日研究报告估算，2026年7月ChatGPT或Codex查询的电力消耗中位数为0.33瓦时，现场耗水中位数为0.002毫升；样本覆盖约0.1%的查询，三家云服务商数据涵盖超过四分之一推理容量。",
+      "why": "透明的测算边界比单一平均能耗数字更有助于比较AI资源成本。",
+      "reported": "2026-12-09（报告发布日期；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "OpenAI",
-        "url": "https://openai.com/index/millennium-expands-openai-access/"
+        "name": "OpenAI研究报告",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：合作广度不能代替可量化的生产率或财务效果。",
+      "analysis": "分析：中位数、现场用水与发电端用水口径不同，不可推广至全部查询或训练环节。",
       "tags": [
-        "AI × 金融"
+        "AI × 能源"
       ]
-    },
-    {
-      "id": "ai5",
-      "sector": "ai",
-      "rank": 5,
-      "org": "AP（引Anthropic声明）",
-      "title": "Anthropic限制Claude用于破译密码研究",
-      "fact": "据美联社12月8日报道，Anthropic更新使用限制，禁止用Claude开发破解广泛应用密码体系的新方法；报道也指出相关发现目前未被声明为对公众的即时威胁。",
-      "why": "模型能力逼近敏感安全研究时，能力开放与风险控制的边界正在调整。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
-      "event": null,
-      "source": {
-        "name": "AP（引Anthropic声明）",
-        "url": "https://apnews.com/article/d5b36b40e9086d99e62387ff016e37dc"
-      },
-      "moreSources": [],
-      "image": null,
-      "opinions": [],
-      "analysis": "分析：应区分研究限制与已经发生的普遍密码失效。",
-      "tags": []
     },
     {
       "id": "s1",
       "sector": "semi",
       "rank": 1,
-      "org": "Commercial Times（经TrendForce News）",
-      "title": "台积电对部分中国客户暂停出货",
-      "fact": "据TrendForce 12月8日转引工商时报及其他媒体，台积电对部分中国客户暂停出货，等待出口许可；2027年一季度可能暂停相关订单投片仍是报道中的风险情景，非已发生事实。",
-      "why": "出口审批时间可能影响ASIC设计商和后段供应链交付。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "Rapidus",
+      "title": "Rapidus发布晶圆厂数字孪生平台",
+      "fact": "Rapidus 12月9日宣布DREAM平台，计划将先进逻辑芯片制造模拟、数字孪生和AI结合，用于共同优化客户设计与制造条件，并在千岁IIM-1工厂建立现场数据反馈循环。",
+      "why": "晶圆厂设计与制造联动有望缩短验证周期，但量产收益仍需验证。",
+      "reported": "2026-12-09（Rapidus发布日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Commercial Times（经TrendForce News）",
-        "url": "https://www.trendforce.com/news/2026/12/08/news-new-u-s-curbs-hit-taiwans-asic-design-houses-as-tsmc-reportedly-pauses-chinese-shipments-wafer-starts-at-risk-in-1q27/"
+        "name": "Rapidus",
+        "url": "https://www.rapidus.inc/news_topics/news-info/20261209-2/"
       },
-      "moreSources": [],
+      "moreSources": [
+        {
+          "name": "NVIDIA日本半导体合作公告",
+          "url": "https://blogs.nvidia.co.jp/blog/semicon-japan-2026/"
+        }
+      ],
       "image": null,
       "opinions": [],
-      "analysis": "分析：须跟踪许可证批准和真实投片变化，不将所有中国订单视作同一状态。",
+      "analysis": "分析：平台目标不等于已实现自主工厂或确认良率提升。",
       "tags": [
         "AI × 半导体"
       ]
@@ -210,182 +201,175 @@ window.BRIEFING = {
       "id": "s2",
       "sector": "semi",
       "rank": 2,
-      "org": "ETNews（经TrendForce News）",
-      "title": "三星四季度DRAM合约价据报涨约20%",
-      "fact": "据TrendForce 12月8日转引ETNews及其行业消息人士，三星主要客户四季度DRAM合约价格环比上涨约20%，HBM及服务器DRAM涨幅较明显；三星发言人未披露具体合约价。",
-      "why": "高端内存议价能力与消费级DDR4价格出现分化。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "TrendForce",
+      "title": "512Gb TLC NAND现货周跌20.46%",
+      "fact": "TrendForce 12月9日市场观察称，512Gb TLC NAND晶圆现货报价较前一周下降20.46%至10.069美元；DDR4主流现货由41.57降至40.80美元，报告将抛售压力与库存及流动性问题相联系。",
+      "why": "现货与长期合约市场的价格信号可能明显分离。",
+      "reported": "2026-12-09（TrendForce发布日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "ETNews（经TrendForce News）",
-        "url": "https://www.trendforce.com/news/2026/12/08/news-samsung-reportedly-raises-4q-dram-prices-by-around-20-qoq-with-hbm-and-server-dram-leading-gains/"
+        "name": "TrendForce",
+        "url": "https://www.trendforce.com/news/2026/12/09/insights-memory-spot-price-update-512gb-tlc-nand-wafer-spot-prices-tumble-20-46-amid-inventory-sell-offs/"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：报道价格不能直接推广到所有产品与客户。",
-      "tags": [
-        "AI × 半导体"
-      ]
+      "analysis": "分析：该数据仅为指定容量和时点的现货报价，不能代表全部NAND合同价。",
+      "tags": []
     },
     {
       "id": "s3",
       "sector": "semi",
       "rank": 3,
-      "org": "Electronic Times",
-      "title": "High-NA EUV展示18纳米互连图形",
-      "fact": "据Electronic Times 12月8日报道，三星、imec、ASML及Lam Research团队将在IEDM提交关于高数值孔径EUV一次曝光制造18纳米间距钌互连的论文；文中称1.2毫米测试线实现无缺陷结果。",
-      "why": "缩小互连图形所需的多重曝光步骤有望减少，但工艺量产仍待证明。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "集微网（经TrendForce News）",
+      "title": "汽车芯片项目据报受出口许可影响",
+      "fact": "TrendForce 12月9日转引集微网及产业人士称，台积电和三星暂停部分中国客户4纳米、5纳米汽车芯片项目，涉及开发到封测不同阶段；受影响项目及车企的完整清单未获公司确认。",
+      "why": "先前泛化的出货限制出现汽车芯片具体项目影响报道。",
+      "reported": "2026-12-09（TrendForce News发布日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Electronic Times",
-        "url": "https://en.etnews.com/20261208200001"
+        "name": "集微网（经TrendForce News）",
+        "url": "https://www.trendforce.com/news/2026/12/09/news-tsmc-samsung-reportedly-pause-chinese-4nm-5nm-auto-chip-projects-as-u-s-license-backlog-mounts/"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：会议论文和测试线结果不能视作整片晶圆良率或量产确认。",
+      "analysis": "分析：应逐项跟踪许可证和客户库存，不能推断所有车企都已断供。",
       "tags": []
     },
     {
       "id": "s4",
       "sector": "semi",
       "rank": 4,
-      "org": "DIGITIMES",
-      "title": "三星据报重估SiC与GaN功率芯片计划",
-      "fact": "据DIGITIMES 12月8日报道，三星化合物半导体业务相关主管离任后，正在重新评估碳化硅和氮化镓功率芯片商业化计划；报道未提供正式停产决定。",
-      "why": "管理层变化增加新材料功率芯片路线的执行不确定性。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "Ceres／PRNewswire",
+      "title": "硅光计算初创Ceres宣布融资6500万美元",
+      "fact": "据Ceres 12月8日通过PRNewswire发布，公司获得6500万美元融资，拟开发可用CMOS工艺制造的硅光AI计算芯片；公告未提供量产、客户交付或独立性能验证。",
+      "why": "资金流入光计算路线，但技术与商业可行性仍在早期验证。",
+      "reported": "2026-12-08 22:00（原09:00 EST；近期补录）",
+      "reportedISO": "2026-12-08T22:00+08:00",
       "event": null,
       "source": {
-        "name": "DIGITIMES",
-        "url": "https://www.digitimes.com/news/a20261208VL210/samsung-gan-sic-power-semiconductors-business.html"
+        "name": "Ceres／PRNewswire",
+        "url": "https://www.prnewswire.com/news-releases/ceres-emerges-from-stealth-with-65-million-to-break-the-power-consumption-and-performance-bottleneck-in-ai-data-centers-302960099.html"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：关注公司正式计划、试产节点及客户验证，不把重估等同取消。",
-      "tags": []
+      "analysis": "分析：这是前一晚融资公告，并非商业化芯片已交付。",
+      "tags": [
+        "AI × 半导体"
+      ]
     },
     {
       "id": "f1",
       "sector": "fin",
       "rank": 1,
-      "org": "Associated Press",
-      "title": "美股大盘反弹而小盘下跌",
-      "fact": "美联社记录12月8日纽约常规交易收盘：标普500涨0.5%至7257.08，道指涨0.6%至50738.80，纳指涨0.8%至24026.10；罗素2000跌0.3%。",
-      "why": "大盘科技反弹与市场广度并未同步。",
-      "reported": "2026-12-09 05:00",
-      "reportedISO": "2026-12-09T05:00+08:00",
+      "org": "美国联邦储备委员会",
+      "title": "美联储加息25基点至4%—4.25%",
+      "fact": "美联储12月9日14:00美国东部时间发布决议，以12比0投票将联邦基金利率目标区间上调25个基点至4%—4.25%；最新预测中，2027年末政策利率中位数为4.6%，高于9月的4.1%。",
+      "why": "政策路径预期比已被预期的单次加息更影响后续资产定价。",
+      "reported": "2026-12-10 03:00（原12月9日14:00 EST）",
+      "reportedISO": "2026-12-10T03:00+08:00",
       "event": null,
       "source": {
-        "name": "Associated Press",
-        "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-6070d27fec8b7d8d78c399395771e57e"
+        "name": "美国联邦储备委员会",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
       },
       "moreSources": [
         {
-          "name": "Portfolio Terminal收盘数据",
-          "url": "https://portfolio-terminal.com/markets/stock-market-close/december-8-2026"
+          "name": "美联储经济预测表",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm"
         }
       ],
       "image": null,
       "opinions": [],
-      "analysis": "分析：观察涨势能否从大型科技扩散到小盘及更多行业。",
+      "analysis": "分析：点阵图是委员预测而非未来加息承诺。",
       "tags": []
     },
     {
       "id": "f2",
       "sector": "fin",
       "rank": 2,
-      "org": "澳大利亚储备银行",
-      "title": "澳洲央行维持利率4.85%",
-      "fact": "澳大利亚储备银行12月8日宣布现金利率目标维持4.85%，决定一致通过；该行指出通胀仍偏高，预计2027年大部分时间高于3%。",
-      "why": "通胀和增长压力让各国央行的政策节奏继续分化。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "Associated Press",
+      "title": "美股加息后震荡、收盘近乎持平",
+      "fact": "美联社记录12月9日纽约常规交易收盘：标普500收7258.07，较前日涨0.99点；道指收50735.17，跌3.63点；纳指收24063.38，涨37.28点。标普盘中一度跌约1.4%。",
+      "why": "收盘平静掩盖了政策公布后的剧烈价格重估。",
+      "reported": "2026-12-10 05:00（纽约常规收盘）",
+      "reportedISO": "2026-12-10T05:00+08:00",
       "event": null,
       "source": {
-        "name": "澳大利亚储备银行",
-        "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+        "name": "Associated Press",
+        "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-462bbf048c25bf89daa57e629a7ef3ca"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：后续关注通胀、就业及住房市场数据。",
+      "analysis": "分析：关注后续通胀数据和收益率，而非仅以当日收盘判断风险偏好。",
       "tags": []
     },
     {
       "id": "f3",
       "sector": "fin",
       "rank": 3,
-      "org": "新华社（中国政府网）",
-      "title": "中国前11月货物贸易增长20.8%",
-      "fact": "据海关数据，新华社12月8日报道，中国前11月货物贸易总额49.8万亿元，同比增长20.8%；出口18.1%、进口24.6%，11月单月进出口增长27.8%。",
-      "why": "外需与进口恢复共同影响全球供应链和商品需求判断。",
-      "reported": "2026-12-08 13:35",
-      "reportedISO": "2026-12-08T13:35+08:00",
+      "org": "新西兰储备银行",
+      "title": "新西兰央行加息25基点至3%",
+      "fact": "新西兰储备银行12月9日宣布将官方现金利率上调25基点至3%，这是中东冲突扰动全球能源市场后该行第三次加息。",
+      "why": "能源冲击下其他央行也面对抑通胀和保增长的权衡。",
+      "reported": "2026-12-09（新西兰央行发布日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "新华社（中国政府网）",
-        "url": "https://english.www.gov.cn/archive/statistics/202612/08/content_WS6b17973cc6d00ca5f9a0ec9d.html"
+        "name": "新西兰储备银行",
+        "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent"
       },
       "moreSources": [],
       "image": null,
-      "opinions": [
-        {
-          "who": "吕大良（中国海关总署统计分析司司长）",
-          "when": "2026-12-08（新华社报道）",
-          "quote": "截至11月，月度外贸额已连续九个月超过4万亿元。",
-          "url": "https://english.www.gov.cn/archive/statistics/202612/08/content_WS6b17973cc6d00ca5f9a0ec9d.html"
-        }
-      ],
-      "analysis": "分析：高同比增长需结合基数和后续月度订单判断。",
+      "opinions": [],
+      "analysis": "分析：不将新西兰政策机械外推到其他经济体。",
       "tags": []
     },
     {
       "id": "f4",
       "sector": "fin",
       "rank": 4,
-      "org": "Reuters（经MarketScreener）",
-      "title": "黄金现货回落、期货小幅收涨",
-      "fact": "路透12月8日19:03 GMT快照显示现货黄金跌0.3%至每盎司3765.81美元；2月交割美国黄金期货结算价涨0.3%至3797.10美元。两者口径与时点不同。",
-      "why": "议息前现货和期货表现不宜混为同一价格信号。",
-      "reported": "2026-12-09 03:03",
-      "reportedISO": "2026-12-09T03:03+08:00",
+      "org": "PFL Petroleum",
+      "title": "布伦特原油结算价跌至89.70美元",
+      "fact": "PFL 12月9日市场报告记录，布伦特原油期货结算价89.70美元/桶，跌1.05美元；WTI结算价82.01美元/桶，跌0.28美元。报告同时引述美国原油库存增加。",
+      "why": "能源价格与货币政策的相互作用仍是通胀观察重点。",
+      "reported": "2026-12-09（报告原站日期；无可靠钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Reuters（经MarketScreener）",
-        "url": "https://www.marketscreener.com/news/gold-edges-up-as-traders-brace-for-fed-s-final-rate-decision-of-the-year-ce7850dada8bf424"
+        "name": "PFL Petroleum",
+        "url": "https://pflpetroleum.com/reports/petroleum-daily-report-12-9-2026/"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：关注美联储决议及后续通胀数据，勿从单次快照推断趋势。",
+      "analysis": "分析：价格为当日结算而非实时行情，库存原因需以EIA后续修订核对。",
       "tags": []
     },
     {
       "id": "o1",
       "sector": "opt",
       "rank": 1,
-      "org": "Nature Photonics",
-      "title": "强场脉冲揭示莫特绝缘体亚周期关联变化",
-      "fact": "Nature Photonics 12月8日发表的研究述评指出，强激光脉冲可在莫特绝缘体中同时驱动高次谐波并削弱电子关联，变化快于驱动光场振荡周期；谐波发射保留相应指纹。",
-      "why": "高次谐波谱可成为观察强关联体系超快变化的窗口。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "org": "Nature",
+      "title": "液相阿秒干涉测得电子再碰撞",
+      "fact": "Nature 12月9日开放论文报告，通过相位控制双色场和溶质—溶剂谐波干涉，在水、乙醇及水溶盐溶液中取得阿秒尺度电子再碰撞时间信息；水中的测量趋势与从头计算相符。",
+      "why": "将高次谐波光谱从纯液体延伸到溶液，有助于贴近实际化学环境。",
+      "reported": "2026-12-09（期刊发表日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Nature Photonics",
-        "url": "https://www.nature.com/articles/s41566-026-02059-y"
+        "name": "Nature",
+        "url": "https://www.nature.com/articles/s41586-026-11387-6"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：当前核实的是付费述评可见摘要，原始实验细节未在此页完整读取。",
+      "analysis": "分析：干涉解释依赖实验与模型假设，不能直接推广至所有溶质和反应。",
       "tags": []
     },
     {
@@ -393,104 +377,106 @@ window.BRIEFING = {
       "sector": "opt",
       "rank": 2,
       "org": "Nature Communications",
-      "title": "铌酸钽光相控阵维持百小时偏置稳定",
-      "fact": "Nature Communications 12月8日开放论文报告，集成铌酸钽光相控阵在超过100小时内维持主瓣比旁瓣高8.8 dB；作者称相较现有方案的稳定时间提升约两个数量级。",
-      "why": "长期相位漂移是可扩展光子芯片的重要工程约束。",
-      "reported": "2026-12-08（原站发布日；无钟点）",
-      "reportedISO": "2026-12-08",
+      "title": "双微梳实现可编程射频到光频合成",
+      "fact": "Nature Communications 12月9日论文介绍完全稳定的双微梳方案，用于建立相干的射频至光频链接和可编程光频合成；论文强调芯片微梳相对传统锁模激光梳的紧凑潜力。",
+      "why": "频率基准向芯片集成迁移可能降低精密光学测量系统规模。",
+      "reported": "2026-12-09（期刊发表日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
         "name": "Nature Communications",
-        "url": "https://www.nature.com/articles/s41467-026-79972-x"
+        "url": "https://www.nature.com/articles/s41467-026-79360-5"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：论文器件仍是实验基线，不能直接推定商业封装性能。",
+      "analysis": "分析：目前核实论文摘要与发表日，量产、长期稳定性及实测极限不作外推。",
       "tags": []
     },
     {
       "id": "o3",
       "sector": "opt",
       "rank": 3,
-      "org": "Selz等／arXiv",
-      "title": "近期预印本：绿光脉冲压至36飞秒",
-      "fact": "Selz等12月7日提交的预印本报告，以加压氩气管展宽518纳米倍频镱激光脉冲并用透射光栅压缩，得到36飞秒、286微焦耳脉冲；保留超过92%的初始绿光脉冲能量。",
-      "why": "简单可调的压缩方案有助于高平均功率短脉冲光源设计。",
-      "reported": "2026-12-07 19:24",
-      "reportedISO": "2026-12-07T19:24+08:00",
+      "org": "npj Quantum Materials",
+      "title": "TaTe₂超快响应以电子失相干为主",
+      "fact": "npj Quantum Materials 12月9日论文以时间及角分辨光电子谱追踪低温TaTe₂：近红外激发后能隙谱权重明显填充，但能隙大小下降不超过10%；作者归因于电子加热导致的失相干。",
+      "why": "区分谱线变宽和真正的序参量崩塌，是解释超快测量的关键。",
+      "reported": "2026-12-09（期刊发表日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Selz等／arXiv",
-        "url": "https://arxiv.org/abs/2612.10862"
+        "name": "npj Quantum Materials",
+        "url": "https://www.nature.com/articles/s41535-026-00948-7"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：预印本尚需同行评议和独立复现；这是近期补录，非12月9日首发。",
+      "analysis": "分析：结论限定于所测低温相、激发强度和材料体系。",
       "tags": []
     },
     {
       "id": "o4",
       "sector": "opt",
       "rank": 4,
-      "org": "Nature Communications",
-      "title": "近期论文：复合金属光栅提高激光耐受",
-      "fact": "Nature Communications 12月6日论文报告，所提复合金属压缩光栅相较同规格金光栅将有效衍射带宽向短波扩展超过100纳米，激光损伤阈值最高达两倍，并展示2米尺度构件。",
-      "why": "脉冲压缩光学件的损伤阈值可能限制极端峰值功率系统。",
-      "reported": "2026-12-06（原站发布日；无钟点）",
-      "reportedISO": "2026-12-06",
+      "org": "Nature Physics",
+      "title": "自由电子与其发射光子实现纠缠",
+      "fact": "Nature Physics 12月9日论文称，在电子显微镜中让电子路径与所发光子偏振形成双量子比特态；量子态层析得到的可分性判据违背超过7个标准差。",
+      "why": "电子显微技术与量子光学结合获得可检验的纠缠证据。",
+      "reported": "2026-12-09（期刊发表日；无钟点）",
+      "reportedISO": "2026-12-09",
       "event": null,
       "source": {
-        "name": "Nature Communications",
-        "url": "https://www.nature.com/articles/s41467-026-80537-1"
+        "name": "Nature Physics",
+        "url": "https://www.nature.com/articles/s41567-026-03508-9"
       },
       "moreSources": [],
       "image": null,
       "opinions": [],
-      "analysis": "分析：论文为近期补录；器件性能与整套超强激光运行结果须区分。",
+      "analysis": "分析：属光—电子相互作用邻近研究，未声称已实现超快成像应用。",
       "tags": []
     }
   ],
   "trends": [
     {
-      "title": "智能体的持续运行",
-      "basis": "LangChain展示持久智能体架构，OpenAI扩大金融机构使用。",
-      "counter": "运行可靠性或数据治理成本拖慢实际落地。",
-      "watch": "观察可量化的生产率及故障率。",
+      "title": "多模型工作入口之争",
+      "basis": "Google将Gemini agent嵌入Workspace并提供其他模型选项。",
+      "counter": "权限、价格或用户信任限制跨模型使用。",
+      "watch": "观察实际开放范围和企业采用率。",
       "refs": [
-        "ai3",
-        "ai4"
+        "ai1",
+        "ai2"
       ]
     },
     {
-      "title": "高端存储与供应许可",
-      "basis": "三星DRAM涨价报道与台积电暂停部分出货报道同时出现。",
-      "counter": "消费需求回落或许可快速获批减轻压力。",
-      "watch": "关注合约价、出口许可和投片量。",
+      "title": "芯片供应链分层",
+      "basis": "Rapidus推进数字孪生，NAND现货跌价，汽车芯片许可受阻。",
+      "counter": "审批进展或终端需求变化缓解局部压力。",
+      "watch": "看实际出货、现货库存与良率。",
       "refs": [
         "s1",
-        "s2"
+        "s2",
+        "s3"
       ]
     },
     {
-      "title": "大盘反弹的市场广度",
-      "basis": "标普上涨而罗素2000下跌。",
-      "counter": "后续小盘补涨、行业扩散。",
-      "watch": "跟踪市场广度及议息后的收益率变化。",
+      "title": "利率路径与资产波动",
+      "basis": "美联储加息及2027年中位预测上移，股市收盘接近平盘。",
+      "counter": "后续通胀下行使政策预期缓和。",
+      "watch": "跟踪通胀、收益率及股市广度。",
       "refs": [
         "f1",
-        "f4"
+        "f2",
+        "f3"
       ]
     },
     {
-      "title": "光学器件的实验到系统距离",
-      "basis": "铌酸钽相控阵和复合金属光栅显示实验改进。",
-      "counter": "封装与系统级条件削弱实验优势。",
-      "watch": "关注跨批次、长时运行及系统验证。",
+      "title": "超快测量从孤立材料走向复杂环境",
+      "basis": "液相阿秒干涉与TaTe₂时间分辨谱分别拓展测量对象和解释方法。",
+      "counter": "模型假设或实验条件限制可移植性。",
+      "watch": "关注独立复现及其他溶液和材料体系。",
       "refs": [
-        "o2",
-        "o4"
+        "o1",
+        "o3"
       ]
     }
   ],
